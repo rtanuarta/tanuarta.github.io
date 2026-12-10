@@ -3,7 +3,7 @@ import riemieePrev from '../Media/riemieePrev.jpg';
 
 // To add a project, add an entry here. It shows on the home page and the Projects page.
 // `external` links open in a new tab; others are pages on this site.
-// Projects without a screenshot use drawn `art` instead: 'board' or 'chart'.
+// Projects without a screenshot use drawn `art` instead: 'board', 'chart' or 'site'.
 // Leave out `href` to show a project that isn't online yet; its card won't be a link.
 const projects = [
   {
@@ -26,6 +26,13 @@ const projects = [
     href: 'https://whatifibought.rtanuarta.au',
     external: true,
     art: 'chart',
+  },
+  {
+    name: 'Site Host',
+    description: 'Websites for local businesses',
+    href: 'https://sitehost.rtanuarta.au',
+    external: true,
+    art: 'site',
   },
 ];
 

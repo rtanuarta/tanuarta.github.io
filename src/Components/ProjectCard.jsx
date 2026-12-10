@@ -32,7 +32,25 @@ const ChartArt = () => (
   </svg>
 );
 
-const ART = { board: BoardArt, chart: ChartArt };
+// A browser window with a simple page in it, for the website builder.
+const SiteArt = () => (
+  <div className={styles.siteArt}>
+    <div className={styles.siteBar}>
+      <span /><span /><span />
+      <div className={styles.siteAddress} />
+    </div>
+    <div className={styles.sitePage}>
+      <div className={styles.siteHero} />
+      <div className={styles.siteLine} />
+      <div className={`${styles.siteLine} ${styles.short}`} />
+      <div className={styles.siteTiles}>
+        <div /><div /><div />
+      </div>
+    </div>
+  </div>
+);
+
+const ART = { board: BoardArt, chart: ChartArt, site: SiteArt };
 
 const ProjectCard = ({ project }) => {
   const { name, description, href, external, image, hoverImage, art } = project;
