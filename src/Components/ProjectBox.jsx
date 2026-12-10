@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import styles from './ProjectBox.module.scss'
-import { delay, motion } from "framer-motion"
+import { motion } from "framer-motion"
 
 const ProjectBox = ({ setCursorMode, link, image, preview }) => {
 
@@ -40,6 +40,7 @@ const ProjectBox = ({ setCursorMode, link, image, preview }) => {
     <a 
       href={link}
       target="_blank"
+      rel="noreferrer"
       className={`${styles.riemieeBox}`} 
       onMouseEnter={mouseEnter}
       onMouseLeave={mouseLeave}
@@ -70,7 +71,7 @@ const ProjectBox = ({ setCursorMode, link, image, preview }) => {
         </motion.div>
 
       </div>
-      <img src={preview} className={styles.riemieePic}></img>
+      <img src={preview} alt="" className={styles.riemieePic} />
     </a>
   )
 

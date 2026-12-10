@@ -5,11 +5,6 @@ import { Link } from "react-router-dom";
 
 const Projects = ({ setCursorMode }) => {
   
-  const goToWebsite = (e) => {
-    console.log('asd')
-    // window.open(e.target.src, '_blank').focus();
-  }
-  
   return (<>
     <div className={styles.main}>
       <Header 

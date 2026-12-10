@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Header from '../Components/Header';
 import styles from './Home.module.scss'
 import Marquee from "react-fast-marquee";
-import { ParallaxBanner, useParallax } from 'react-scroll-parallax';
+import { useParallax } from 'react-scroll-parallax';
 import riemiee from '../Media/riemiee.PNG'
 import riemieePrev from '../Media/riemieePrev.jpg'
 import ProjectBox from '../Components/ProjectBox';

@@ -19,19 +19,12 @@ const Header = ({ setCursorMode }) =>  {
     }
   }, [menuShown]);
   
-  let oldScrollY = 0;
-  
-  const isSticky = () => {
-    console.log(oldScrollY)
-    if(window.scrollY > oldScrollY) {
-        setSticky(false);
-    } else {
-        setSticky(true);
-    }
-    oldScrollY = window.scrollY;
-  };
-  
   useEffect(() => {
+    let oldScrollY = 0;
+    const isSticky = () => {
+      setSticky(window.scrollY <= oldScrollY);
+      oldScrollY = window.scrollY;
+    };
     window.addEventListener("scroll", isSticky);
     return () => {
       window.removeEventListener("scroll", isSticky);

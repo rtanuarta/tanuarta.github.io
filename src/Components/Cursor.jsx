@@ -1,5 +1,5 @@
 import React from 'react';
-import { useState, useEffect, useRef, useLayoutEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import styles from './Cursor.module.scss'
 // <div className={styles.dot} style={{left: mousePos.x - 20, top: mousePos.y - 20 }}/>
 const Cursor = ({ mousePos, cursorMode }) => {
@@ -9,7 +9,7 @@ const Cursor = ({ mousePos, cursorMode }) => {
   
   useEffect(() => {
     console.log(elementRef.current.clientWidth)
-    if (elementRef.current.clientWidth == 1) {
+    if (elementRef.current.clientWidth === 1) {
       changeOffset(5);
     } else {
       changeOffset(20);

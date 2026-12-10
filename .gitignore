@@ -4,3 +4,6 @@ _site
 .jekyll-metadata
 vendor
 node_modules/
+
+# Create React App build output (Netlify builds this)
+build/
