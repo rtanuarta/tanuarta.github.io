@@ -7,17 +7,15 @@ import Unknown from './Pages/Unknown';
 import Blog from './Pages/Blog';
 import TicTacToe from './Pages/TicTacToe';
 
-const Main = ({ setCursorMode }) => {
-  return (
-    <Routes> {/* The Switch decides which component to show based on the current URL.*/}
-      <Route path='/' element={<Home setCursorMode={setCursorMode} />} />
-      <Route path='/projects' element={<Projects setCursorMode={setCursorMode} />}></Route>
-      <Route path='/about' element={<About setCursorMode={setCursorMode} />}></Route>
-      <Route path='/blog' element={<Blog setCursorMode={setCursorMode} />}></Route>
-      <Route path="/tictactoe" element={<TicTacToe setCursorMode={setCursorMode} />} />
-      <Route path="*" element={<Unknown setCursorMode={setCursorMode} />} />
-    </Routes>
-  );
-}
+const Main = () => (
+  <Routes>
+    <Route path='/' element={<Home />} />
+    <Route path='/projects' element={<Projects />} />
+    <Route path='/about' element={<About />} />
+    <Route path='/blog' element={<Blog />} />
+    <Route path='/tictactoe' element={<TicTacToe />} />
+    <Route path='*' element={<Unknown />} />
+  </Routes>
+);
 
 export default Main;

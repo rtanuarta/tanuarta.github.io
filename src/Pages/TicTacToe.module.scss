@@ -1,0 +1,110 @@
+@import '../Util/variables.scss';
+
+.game {
+  display: grid;
+  grid-template-areas: "status" "board" "side";
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+
+@media (min-width: 900px) {
+  .game {
+    grid-template-areas: "status board" "side board";
+    grid-template-columns: minmax(0, 26rem) minmax(0, 360px);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(3rem, 8vw, 8rem);
+  }
+}
+
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.rules {
+  margin: 0;
+  font-family: $second-font;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.status {
+  grid-area: status;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.board {
+  grid-area: board;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  padding: 8px;
+  border-radius: 24px;
+  background-color: $modal-color;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 16px;
+  background-color: rgba(238, 238, 238, 0.06);
+  font-family: $main-font;
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  font-weight: 800;
+  color: $sptext-color;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.3s;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(238, 238, 238, 0.14);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.o {
+  color: $background-color;
+}
+
+.fading {
+  opacity: 0.3;
+}
+
+.win {
+  background-color: rgba(0, 173, 181, 0.25);
+}
+
+.reset {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid $modal-color;
+  border-radius: 999px;
+  background-color: transparent;
+  font-family: $main-font;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $modal-color;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: $modal-color;
+    color: $background-color;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}

@@ -1,12 +1,13 @@
 @import './Util/variables.scss';
 
-/** Font **/
-@import url(https://fonts.googleapis.com/css?family=Inter);
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 body {
   font-family: $main-font;
   background-color: $background-color;
-  // cursor: none;
+  color: $text-color;
   overflow: scroll;
   -webkit-overflow-scrolling: touch;
 }
@@ -18,4 +19,24 @@ body::-webkit-scrollbar {
 html,
 body {
   height: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid $sptext-color;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

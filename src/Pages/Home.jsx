@@ -1,83 +1,55 @@
 import React from 'react';
-import Header from '../Components/Header';
-import styles from './Home.module.scss'
-import Marquee from "react-fast-marquee";
+import Marquee from 'react-fast-marquee';
 import { useParallax } from 'react-scroll-parallax';
-import riemiee from '../Media/riemiee.PNG'
-import riemieePrev from '../Media/riemieePrev.jpg'
-import ProjectBox from '../Components/ProjectBox';
-import Background from '../Components/Background';
+import { ProjectGrid } from '../Components/ProjectCard';
+import projects from '../data/projects';
+import useMediaQuery, { usePrefersReducedMotion } from '../hooks/useMediaQuery';
+import styles from './Home.module.scss';
 
-const Home = ({ setCursorMode }) => { 
-  const { ref: projectRef } = useParallax({ speed: 40 });
-  const { ref: rightRef } = useParallax({ speed: 100, translateX:['0', '65'], translateY:['0', '0']});
-  const { ref: leftRef } = useParallax({ speed: 100, translateX:['0', '-100'], translateY:['0', '0']});
-  
-  return (<>
+const ROLES = ['Developer', 'Musician', 'Climber'];
+
+const Home = () => {
+  const reducedMotion = usePrefersReducedMotion();
+  const narrow = useMediaQuery('(max-width: 600px)');
+  // The names start slightly apart and slide out over the first screen of scrolling.
+  // The offsets are tied to the scroll position, so they look the same on every load.
+  const scroll = { startScroll: 0, endScroll: typeof window === 'undefined' ? 800 : window.innerHeight };
+  const { ref: leftRef } = useParallax({ ...scroll, translateX: [narrow ? '-12' : '-25', '-100'] });
+  const { ref: rightRef } = useParallax({ ...scroll, translateX: [narrow ? '6' : '15', '65'] });
+
+  return (
     <div className={styles.main}>
-      <Header 
-        setCursorMode={setCursorMode}
-      />
-      <Background />
-      
-      <div className={styles.box1}>
-        <div ref={leftRef} className={`${styles.name1} ${styles.noHighlight}`}>
-          Roan
-        </div>
-        
-        <Marquee className={`${styles.descriptive} ${styles.noHighlight}`} gradient={false} speed={60}>
-          <span className={styles.marq}>Developer</span>
-          <span className={styles.marq}>·</span>
-          <span className={styles.marq}>Musician</span>
-          <span className={styles.marq}>·</span>
-          <span className={styles.marq}>Climber</span>
-          <span className={styles.marq}>·</span>
-          <span className={styles.marq}>Developer</span>
-          <span className={styles.marq}>·</span>
-          <span className={styles.marq}>Musician</span>
-          <span className={styles.marq}>·</span>
-          <span className={styles.marq}>Climber</span>
-          <span className={styles.marq}>·</span>
-        </Marquee>
-        
-        <div ref={rightRef} className={`${styles.name2} ${styles.noHighlight}`}>
-          Tanuarta
-        </div>
-      </div>
-      
-      
-      
-      <div ref={projectRef} className={styles.box2}>
-        <div className={styles.projTitle}>
-          Projects
-        </div>
-        
-        <div className={styles.projects}>
-          <ProjectBox
-            link='https://riemiee.github.io'
-            setCursorMode={setCursorMode}
-            image={riemiee}
-            preview={riemieePrev}
-          />
+      <section className={styles.hero}>
+        <h1 className={styles.name}>
+          <span ref={leftRef} className={styles.first}>Roan</span>
+          <span className="visually-hidden"> </span>
 
-          <ProjectBox
-            link='https://riemiee.github.io'
-            setCursorMode={setCursorMode}
-            image={riemiee}
-            preview={riemieePrev}
-          />
+          <Marquee
+            className={styles.marquee}
+            gradient={false}
+            speed={60}
+            play={!reducedMotion}
+            aria-hidden="true"
+          >
+            {[...ROLES, ...ROLES].map((role, i) => (
+              <span key={i} className={styles.role}>
+                {role}
+                <span className={styles.dot}>·</span>
+              </span>
+            ))}
+          </Marquee>
 
-          <ProjectBox
-            link='https://riemiee.github.io'
-            setCursorMode={setCursorMode}
-            image={riemiee}
-            preview={riemieePrev}
-          />
-          </div>
-      </div>
+          <span ref={rightRef} className={styles.last}>Tanuarta</span>
+        </h1>
+        <p className="visually-hidden">{ROLES.join(', ')}</p>
+      </section>
 
+      <section className={styles.projects} aria-labelledby="projects-heading">
+        <h2 id="projects-heading" className={styles.projectsHeading}>Projects</h2>
+        <ProjectGrid projects={projects} />
+      </section>
     </div>
-  </>)
-}
+  );
+};
 
 export default Home;
